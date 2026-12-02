@@ -1,0 +1,346 @@
+<title>Arsenale CTF</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+  /* Layout: catalogo filtrabile — toolbar sticky con ricerca + chip di categoria, sezioni a griglia di card */
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef1f4;
+    --fg:#141b22; --muted:#5a6b78; --faint:#8a99a5;
+    --border:#d8dee4; --border-strong:#c2cbd3;
+    --accent:#0e7c86; --accent-fg:#ffffff; --accent-soft:#d4ecee;
+    --new:#1f8a4c; --new-soft:#dcf2e4;
+    --warn:#b4502a; --warn-soft:#f6e3da;
+    --star:#9a6a00; --star-soft:#f6ecd2;
+    --shadow:0 1px 2px rgba(20,27,34,.06),0 4px 14px rgba(20,27,34,.05);
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:'Inter',system-ui,sans-serif;
+    --display:'Space Grotesk','Inter',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0e1419; --surface:#161e26; --surface-2:#1d2831;
+    --fg:#e7edf2; --muted:#9bb0bd; --faint:#6b7d89;
+    --border:#263440; --border-strong:#33454f;
+    --accent:#34c3cf; --accent-fg:#06222a; --accent-soft:#113038;
+    --new:#4fd089; --new-soft:#13311f;
+    --warn:#e8916a; --warn-soft:#3a2117;
+    --star:#e8c46a; --star-soft:#352c14;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0e1419; --surface:#161e26; --surface-2:#1d2831;
+    --fg:#e7edf2; --muted:#9bb0bd; --faint:#6b7d89;
+    --border:#263440; --border-strong:#33454f;
+    --accent:#34c3cf; --accent-fg:#06222a; --accent-soft:#113038;
+    --new:#4fd089; --new-soft:#13311f;
+    --warn:#e8916a; --warn-soft:#3a2117;
+    --star:#e8c46a; --star-soft:#352c14;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+  .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+  /* Intro */
+  header.hero{border-bottom:1px solid var(--border)}
+  header.hero .wrap{padding-block:34px 24px}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,3rem);line-height:1.02;letter-spacing:-.02em;margin:.3em 0 .25em;text-wrap:balance}
+  .lede{color:var(--muted);max-width:62ch;font-size:1.02rem}
+  .lede b{color:var(--fg);font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:.8rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* Toolbar sticky */
+  .toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .toolbar .wrap{padding-block:12px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 240px;min-width:0;position:relative;display:flex;align-items:center}
+  .search svg{position:absolute;left:12px;width:16px;height:16px;color:var(--faint);pointer-events:none}
+  .search input{width:100%;font:inherit;font-size:.95rem;padding:10px 12px 10px 36px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg);color:var(--fg)}
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .toggle{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
+  .toggle input{accent-color:var(--accent);width:15px;height:15px}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .chip{flex:0 0 auto;font-family:var(--mono);font-size:.76rem;font-weight:500;padding:6px 11px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap;transition:.12s}
+  .chip:hover{border-color:var(--accent);color:var(--fg)}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+  .chip .n{opacity:.7;margin-left:3px}
+
+  main .wrap{padding-block:8px 60px}
+  .count{font-family:var(--mono);font-size:.78rem;color:var(--faint);padding:18px 2px 4px}
+  section.cat{padding-top:18px}
+  .cat-head{display:flex;align-items:baseline;gap:10px;margin:14px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+  .cat-head h2{font-family:var(--display);font-weight:600;font-size:1.28rem;letter-spacing:-.01em;margin:0}
+  .cat-head .c-n{font-family:var(--mono);font-size:.8rem;color:var(--faint)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px 16px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;min-width:0}
+  .card.reco{border-color:color-mix(in srgb,var(--star) 55%,var(--border))}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  a.repo{font-family:var(--mono);font-weight:500;font-size:.92rem;color:var(--accent);text-decoration:none;word-break:break-word;line-height:1.3}
+  a.repo:hover{text-decoration:underline}
+  a.repo:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .badges{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:0 0 auto}
+  .badge{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:5px;white-space:nowrap}
+  .b-reco{background:var(--star-soft);color:var(--star)}
+  .b-new{background:var(--new-soft);color:var(--new)}
+  .b-arch{background:var(--warn-soft);color:var(--warn)}
+  .desc{color:var(--muted);font-size:.88rem;line-height:1.5}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:5px;font-family:var(--mono);font-size:.76rem;color:var(--faint);font-variant-numeric:tabular-nums}
+  .meta .stars{color:var(--star);font-weight:500}
+  .meta b{color:var(--muted);font-weight:500}
+  .empty{display:none;padding:50px 0;text-align:center;color:var(--muted)}
+  .empty.show{display:block}
+  footer{border-top:1px solid var(--border);color:var(--faint);font-size:.8rem}
+  footer .wrap{padding-block:22px 30px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+  footer .mono{font-family:var(--mono)}
+  @media (max-width:520px){
+    .badges{flex-direction:row;flex-wrap:wrap}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Catalogo verificato · GitHub API · 2026-12-02</div>
+    <h1>Arsenale CTF</h1>
+    <p class="lede">Repository per risolvere challenge CTF, da enumerazione a crypto, web, SSH, pwn, reverse, stego e forensics. Ogni voce è <b>verificata su GitHub</b>: stelle e ultimo push reali, archiviati segnalati. <b><span id="nRepo">—</span> repo</b> in <span id="nCat">—</span> categorie.</p>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--star)"></i>⭐ consigliato</span>
+      <span><i class="dot" style="background:var(--new)"></i>🆕 nuovo (non nella lista iniziale)</span>
+      <span><i class="dot" style="background:var(--warn)"></i>⚠ archiviato / attenzione</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="Cerca per nome o funzione…" autocomplete="off" aria-label="Cerca repository">
+      </label>
+      <label class="toggle"><input type="checkbox" id="onlyReco"> Solo ⭐ consigliati</label>
+      <label class="toggle"><input type="checkbox" id="hideArch"> Nascondi archiviati</label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+    <div class="empty" id="empty">Nessun repository corrisponde ai filtri. <br>Prova a svuotare la ricerca o scegliere “Tutte”.</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Dati verificati via GitHub API il 2026-12-02 · le stelle cambiano nel tempo.</span>
+    <span class="mono"><span id="nRepo2">—</span> repo · <span id="nCat2">—</span> categorie</span>
+  </div>
+</footer>
+
+<script>
+const CATS = [
+  ["ai","Solver AI / autonomi","I 'complessi': agenti che orchestrano o risolvono da soli"],
+  ["classic","Solver classici (non-AI)","Automatismi deterministici per categoria"],
+  ["crypto","Crypto","RSA, attacchi, decode automatico"],
+  ["web","Web","Fuzzing, payload, SQLi, SSTI, SSRF, JWT"],
+  ["enum","Enumeration / Recon","Port, directory, vhost, subdomain"],
+  ["wordlist","Wordlist (DB ottimizzati)","Liste per brute-force e fuzzing"],
+  ["stego","Steganografia","Dati nascosti in immagini e file"],
+  ["forensics","Forensics / analisi file","Memoria, disco, firmware, metadati"],
+  ["pwn","PWN / binary exploitation","Exploit dev, ROP, symbolic execution"],
+  ["re","Reverse engineering","Disassembler e decompiler"],
+  ["hash","Hash cracking","Cracking e identificazione hash"],
+  ["ssh","SSH / credenziali","Brute-force e default credentials"],
+  ["osint","OSINT / meta / infra","Ricerca, indici, piattaforme"],
+  ["misc","Misc / esoteric","Hex, stringhe, QR, analisi file varie"],
+  ["pylib","Librerie Python","Mattoni per il tuo solver"],
+];
+const R = [
+  // AI
+  ["ljagiello/ctf-skills",3829,"2026-12","ai",["reco"],"Skills per agenti AI (Claude/Codex/Gemini): crypto, web, pwn con tool automatizzati."],
+  ["SWE-agent/SWE-agent",20906,"2026-12","ai",["new","reco"],"Contiene EnIGMA, agente offensivo/CTF di Princeton."],
+  ["aliasrobotics/cai",9887,"2026-08","ai",["new","arch"],"Framework 'Cybersecurity AI'. Molto grande ma ora archiviato."],
+  ["0xSteph/pentest-ai-agents",2506,"2026-10","ai",["new"],"Trasforma Claude Code in assistente di offensive security."],
+  ["ipa-lab/hackingBuddyGPT",1358,"2026-10","ai",["new"],"LLM per pentest 'in 50 righe' (progetto accademico)."],
+  ["verialabs/ctf-agent",960,"2026-03","ai",[],"Fa competere più modelli AI in parallelo sulla stessa challenge."],
+  ["tszdanger/CTFKnow",300,"2025-06","ai",["new"],"Repo del paper su misurazione/potenziamento di LLM per CTF."],
+  ["NYU-LLM-CTF/nyuctf_agents",183,"2026-07","ai",["new"],"Agenti D-CIPHER + baseline del NYU CTF Benchmark."],
+  ["foxibu/CTF-Solver",82,"2026-03","ai",[],"Server MCP che collega Claude/ChatGPT ai tool di Kali."],
+  // CLASSIC
+  ["zardus/ctf-tools",9592,"2026-12","classic",["new"],"Script di setup per decine di tool CTF."],
+  ["JohnHammond/katana",1363,"2024-03","classic",["new","reco"],"'Automatic CTF Challenge Solver' in Python3, multi-categoria."],
+  ["ChrisTheCoolHut/Zeratool",1148,"2023-09","classic",["new"],"Auto exploit generation (AEG) + flag capture per pwn."],
+  ["heimao-box/pwnpasi",410,"2025-10","classic",["new"],"Framework di PWN automatico per CTF."],  // CRYPTO
+  ["gchq/CyberChef",36643,"2026-11","crypto",[],"Il 'coltellino svizzero' per decode/encode/crypto nel browser."],
+  ["bee-san/Ciphey",21806,"2026-12","crypto",["arch"],"Decode automatico senza chiave. Non più mantenuto → usa Ares."],
+  ["RsaCtfTool/RsaCtfTool",7238,"2026-12","crypto",[],"Praticamente ogni attacco RSA da chiave pubblica debole."],
+  ["ashutosh1206/Crypton",1629,"2021-06","crypto",["arch"],"Teoria + implementazione di tutti gli attacchi noti (archiviato)."],
+  ["jvdsn/crypto-attacks",1298,"2026-01","crypto",["new","reco"],"Attacchi crypto in Python: RSA, ECC, lattice, Coppersmith…"],
+  ["bee-san/Ares",883,"2026-12","crypto",["new","reco"],"Decode automatico, successore di Ciphey (riscritto in Rust)."],  ["ValarDragon/CTF-Crypto",339,"2022-03","crypto",["new"],"Tool per RSA e altri problemi crypto in CTF."],
+  ["DaWouw/SCWF",81,"2025-10","crypto",["new"],"Identifica, forza e decodifica schemi di cifratura."],
+  // WEB
+  ["swisskyrepo/PayloadsAllTheThings",83134,"2026-10","web",["reco"],"La 'bibbia' dei payload e bypass per web app."],
+  ["sqlmapproject/sqlmap",39107,"2026-11","web",["new","reco"],"SQL injection e takeover del database automatici."],
+  ["projectdiscovery/nuclei",33496,"2026-12","web",["new","reco"],"Scanner di vulnerabilità veloce basato su template."],
+  ["ffuf/ffuf",17148,"2026-09","web",[],"Fuzzer web velocissimo scritto in Go."],
+  ["epi052/feroxbuster",8214,"2026-12","web",[],"Content discovery ricorsivo scritto in Rust."],
+  ["ticarpi/jwt_tool",6833,"2025-05","web",["new"],"Test, modifica e cracking di token JWT."],
+  ["vladko312/SSTImap",1748,"2026-08","web",["new"],"Rilevamento ed exploit di SSTI, erede mantenuto di tplmap."],
+  ["swisskyrepo/SSRFmap",3658,"2026-08","web",["new"],"Fuzzer ed exploit automatico per SSRF."],
+  // ENUM
+  ["bee-san/RustScan",20872,"2026-12","enum",["new","reco"],"Port scanner moderno e velocissimo."],
+  ["laramies/theHarvester",18516,"2026-12","enum",["new"],"OSINT: email, subdomain e nomi."],
+  ["maurosoria/dirsearch",15139,"2026-12","enum",["new"],"Web path scanner."],
+  ["OJ/gobuster",14371,"2026-11","enum",["new"],"Brute-force di directory, DNS e vhost (Go)."],
+  ["AutoRecon/AutoRecon",6158,"2026-11","enum",[],"Recon multi-thread, standard per OSCP/CTF."],
+  ["pry0cc/axiom",4439,"2024-09","enum",["new"],"Infrastruttura distribuita per scansioni massive."],
+  ["josemlwdf/CTFEnum",43,"2026-01","enum",[],"Piccolo enum tool per network pentest in CTF."],  // WORDLIST
+  ["danielmiessler/SecLists",75082,"2026-12","wordlist",["reco"],"La raccolta definitiva di wordlist e payload."],
+  ["berzerk0/Probable-Wordlists",9397,"2023-10","wordlist",["new","reco"],"Wordlist ordinate per probabilità: i primi hit arrivano prima."],
+  ["fuzzdb-project/fuzzdb",9015,"2023-11","wordlist",["new"],"Dizionario di pattern di attacco e primitive."],
+  ["Bo0oM/fuzz.txt",3407,"2026-07","wordlist",["new"],"Elenco di file potenzialmente pericolosi."],
+  ["six2dez/OneListForAll",3304,"2026-09","wordlist",["new"],"'Rockyou per web fuzzing': una lista per tutto."],
+  ["kkrypt0nn/wordlists",2437,"2026-11","wordlist",[],"Wordlist ordinate per contenuto, con conteggio righe."],
+  ["trickest/wordlists",1819,"2026-10","wordlist",["new"],"Wordlist real-world aggiornate di frequente."],
+  ["assetnote/wordlists",1754,"2026-02","wordlist",["new","reco"],"Content discovery Assetnote (le liste citate in SecLists)."],
+  ["gmelodie/awesome-wordlists",1302,"2026-09","wordlist",[],"Indice curato di raccolte di wordlist."],
+  ["xajkep/wordlists",952,"2026-11","wordlist",["new"],"Varie wordlist infosec."],  // STEGO
+  ["GuidoBartoli/sherloq",3275,"2026-07","stego",["new"],"Toolset forense per immagini."],
+  ["DominicBreuker/stego-toolkit",2704,"2022-11","stego",["new","reco"],"Raccolta Docker di tutti i tool di steganografia."],
+  ["zed-0xff/zsteg",1634,"2026-01","stego",["new"],"Rileva dati stego nascosti in PNG e BMP."],
+  ["RickdeJager/stegseek",1360,"2023-10","stego",["new","reco"],"Il cracker steghide più veloce al mondo."],
+  ["Zeecka/AperiSolve",878,"2026-12","stego",["new"],"Piattaforma web di steganalisi (layer, zsteg, binwalk…)."],
+  ["DimitarPetrov/stegify",1268,"2023-04","stego",["new"],"Tool Go per steganografia LSB: nasconde file in immagini."],  // FORENSICS
+  ["ReFirmLabs/binwalk",14760,"2026-08","forensics",["new","reco"],"Analisi firmware e carving di file embedded."],
+  ["exiftool/exiftool",5342,"2026-11","forensics",["new"],"Lettura e scrittura di metadati."],
+  ["volatilityfoundation/volatility3",4645,"2026-11","forensics",["new"],"Memory forensics su dump di RAM."],
+  ["sleuthkit/sleuthkit",3208,"2026-12","forensics",["new"],"Disk e filesystem forensics."],
+  // PWN
+  ["Gallopsled/pwntools",13908,"2026-11","pwn",["new","reco"],"Framework essenziale per exploit development."],
+  ["pwndbg/pwndbg",11268,"2026-12","pwn",["new"],"GDB/LLDB potenziato per exploit e reverse."],
+  ["angr/angr",9449,"2026-12","pwn",["new"],"Esecuzione simbolica e analisi binaria."],
+  ["hugsy/gef",8457,"2026-11","pwn",["new"],"GDB Enhanced Features."],
+  ["JonathanSalwan/ROPgadget",4526,"2026-06","pwn",["new"],"Ricerca di gadget ROP nei binari."],
+  ["david942j/one_gadget",2371,"2026-11","pwn",["new"],"Trova one-gadget RCE in libc."],
+  ["io12/pwninit",1144,"2026-07","pwn",["new"],"Setup automatico delle challenge pwn."],
+  ["zardus/preeny",1655,"2026-10","pwn",["new"],"Librerie da precaricare per il pwning (desock, ecc.)."],
+  // RE
+  ["NationalSecurityAgency/ghidra",101922,"2026-12","re",["new","reco"],"Framework di reverse engineering della NSA."],
+  ["radareorg/radare2",25558,"2026-12","re",["new"],"Framework RE da riga di comando."],
+  ["rizinorg/cutter",20301,"2026-12","re",["new"],"GUI di reverse engineering basata su rizin."],
+  ["rizinorg/rizin",4270,"2026-12","re",["new"],"Fork moderno di radare2."],
+  // HASH
+  ["hashcat/hashcat",27453,"2026-12","hash",["new","reco"],"Il password cracker su GPU più veloce."],
+  ["openwall/john",13982,"2026-11","hash",["new"],"John the Ripper (jumbo), cracker offline."],
+  ["bee-san/Name-That-Hash",1678,"2025-12","hash",["new"],"Identifica il tipo di hash."],  // SSH
+  ["vanhauser-thc/thc-hydra",12625,"2026-12","ssh",["new","arch"],"Lo strumento di brute-force SSH (repo archiviato, tool ancora standard)."],
+  ["Pennyw0rth/NetExec",6078,"2026-12","ssh",["new","reco"],"NetExec (ex CrackMapExec): SSH/SMB/WinRM con liste di credenziali."],
+  ["danielmiessler/SecLists · Default-Credentials",null,"","ssh",["reco"],"2084 password di default per 523 vendor: provale sempre per prime.","https://github.com/danielmiessler/SecLists/tree/master/Passwords/Default-Credentials"],
+  // OSINT / META
+  ["sherlock-project/sherlock",120182,"2026-12","osint",["new"],"Caccia username sui social network."],
+  ["apsdehal/awesome-ctf",12041,"2024-07","osint",[],"Indice curato di tool CTF per ogni categoria."],
+  ["CTFd/CTFd",6936,"2026-11","osint",[],"Piattaforma per ospitare le proprie CTF."],
+  // MISC / ESOTERIC
+  ["WerWolv/ImHex",56149,"2026-12","misc",["new","reco"],"Editor esadecimale per reverse engineer, con pattern language."],
+  ["mandiant/flare-floss",4250,"2026-12","misc",["new"],"Estrae automaticamente stringhe offuscate dai binari."],
+  ["DidierStevens/DidierStevensSuite",2587,"2026-10","misc",["new"],"Suite di script per analisi file (PDF, Office, ecc.)."],
+  ["zxing-cpp/zxing-cpp",2124,"2026-12","misc",["new"],"Decodifica QR code e barcode (port C++ di ZXing)."],
+  // PYLIB
+  ["mitmproxy/mitmproxy",47292,"2026-12","pylib",[],"Proxy HTTP intercettante per l'analisi del traffico web."],
+  ["secdev/scapy",12723,"2026-12","pylib",[],"Manipolazione e dissezione interattiva di pacchetti."],
+  ["paramiko/paramiko",9924,"2026-10","pylib",[],"Libreria SSHv2/SFTP nativa per Python."],
+  ["Legrandin/pycryptodome",3296,"2026-12","pylib",[],"Libreria crittografica self-contained per Python."],
+  ["sagemath/sage",2658,"2026-12","pylib",[],"Ambiente matematico completo per crypto avanzata."],
+  ["rushter/selectolax",1719,"2026-11","pylib",[],"Parser HTML velocissimo con selettori CSS."],
+  ["kbandla/dpkt",1163,"2024-07","pylib",[],"Parsing veloce di pacchetti e PCAP offline."],
+  ["gmpy2/gmpy2",605,"2026-11","pylib",[],"Aritmetica multi-precisione (GMP/MPFR) per Python."],];
+
+const nf = new Intl.NumberFormat('it-IT');
+const listEl = document.getElementById('list');
+const chipsEl = document.getElementById('chips');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+const qEl = document.getElementById('q');
+const onlyReco = document.getElementById('onlyReco');
+const hideArch = document.getElementById('hideArch');
+
+let activeCat = 'all';
+
+// Build chips
+const chipDefs = [['all','Tutte',R.length]].concat(CATS.map(c=>[c[0],c[1],R.filter(r=>r[3]===c[0]).length]));
+chipsEl.innerHTML = chipDefs.map(c=>
+  `<button class="chip" data-cat="${c[0]}" aria-pressed="${c[0]==='all'}">${c[1]}<span class="n">${c[2]}</span></button>`
+).join('');
+
+// Build sections
+listEl.innerHTML = CATS.map(([id,name,sub])=>{
+  const rows = R.filter(r=>r[3]===id);
+  const cards = rows.map(r=>{
+    const [name,stars,date,cat,flags,desc,customUrl] = r;
+    const url = customUrl || ('https://github.com/'+name);
+    const reco = flags.includes('reco'), isnew = flags.includes('new'), arch = flags.includes('arch');
+    const badges = [
+      reco?'<span class="badge b-reco">⭐ consigliato</span>':'',
+      isnew?'<span class="badge b-new">🆕 nuovo</span>':'',
+      arch?'<span class="badge b-arch">⚠ archiviato</span>':'',
+    ].join('');
+    const meta = [
+      stars!=null?`<span class="stars">★ ${nf.format(stars)}</span>`:'<span class="stars">★ —</span>',
+      date?`<span><b>push</b> ${date}</span>`:'',
+    ].join('');
+    const hay = (name+' '+desc).toLowerCase();
+    return `<article class="card${reco?' reco':''}" data-cat="${cat}" data-reco="${reco}" data-arch="${arch}" data-hay="${hay.replace(/"/g,'&quot;')}">
+      <div class="card-top"><a class="repo" href="${url}" target="_blank" rel="noopener">${name}</a><div class="badges">${badges}</div></div>
+      <p class="desc">${desc}</p>
+      <div class="meta">${meta}</div>
+    </article>`;
+  }).join('');
+  return `<section class="cat" data-cat="${id}">
+    <div class="cat-head"><h2>${name}</h2><span class="c-n">${rows.length}</span></div>
+    <div class="grid">${cards}</div>
+  </section>`;
+}).join('');
+
+function apply(){
+  const q = qEl.value.trim().toLowerCase();
+  const reco = onlyReco.checked, noArch = hideArch.checked;
+  let visible = 0;
+  document.querySelectorAll('section.cat').forEach(sec=>{
+    const catOk = activeCat==='all' || sec.dataset.cat===activeCat;
+    let shown = 0;
+    sec.querySelectorAll('.card').forEach(card=>{
+      const ok = catOk
+        && (!q || card.dataset.hay.includes(q))
+        && (!reco || card.dataset.reco==='true')
+        && (!noArch || card.dataset.arch!=='true');
+      card.hidden = !ok;
+      if(ok){shown++; visible++;}
+    });
+    sec.hidden = shown===0;
+  });
+  countEl.textContent = visible+' repository mostrati'+(visible!==R.length?' su '+R.length:'');
+  emptyEl.classList.toggle('show', visible===0);
+}
+
+chipsEl.addEventListener('click', e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  activeCat = b.dataset.cat;
+  chipsEl.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b));
+  apply();
+});
+qEl.addEventListener('input', apply);
+onlyReco.addEventListener('change', apply);
+hideArch.addEventListener('change', apply);
+['nRepo','nRepo2'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=R.length});
+['nCat','nCat2'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=CATS.length});
+apply();
+</script>
