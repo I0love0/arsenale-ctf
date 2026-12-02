@@ -1,6 +1,6 @@
 # 🛡️ Arsenale CTF
 
-Catalogo curato di **89 repository GitHub** per risolvere challenge CTF, divisi in **15 categorie**: enumerazione, crypto, web, SSH, pwn, reverse engineering, steganografia, forensics, hash cracking, OSINT, misc e librerie.
+Catalogo curato di **101 repository GitHub** per risolvere challenge CTF, divisi in **16 categorie**: enumerazione, crypto, web, SSH, pwn, reverse engineering, steganografia, forensics, hash cracking, OSINT, misc e librerie.
 
 Ogni voce è **verificata via GitHub API** (stelle e data dell'ultimo push reali). I dati si riferiscono al **2026-12-02**: le stelle cambiano nel tempo.
 
@@ -24,6 +24,7 @@ Ogni voce è **verificata via GitHub API** (stelle e data dell'ultimo push reali
 - [SSH / credenziali](#ssh-credenziali) (3)
 - [OSINT / meta / infra](#osint-meta-infra) (3)
 - [Misc / esoteric](#misc-esoteric) (4)
+- [Particolari / nicchia](#particolari-nicchia) (12)
 - [Librerie Python](#librerie-python) (8)
 
 ## Solver AI / autonomi
@@ -204,6 +205,25 @@ Ogni voce è **verificata via GitHub API** (stelle e data dell'ultimo push reali
 | [mandiant/flare-floss](https://github.com/mandiant/flare-floss) 🆕 | 4,250 | 2026-12 | Estrae automaticamente stringhe offuscate dai binari. |
 | [DidierStevens/DidierStevensSuite](https://github.com/DidierStevens/DidierStevensSuite) 🆕 | 2,587 | 2026-10 | Suite di script per analisi file (PDF, Office, ecc.). |
 | [zxing-cpp/zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) 🆕 | 2,124 | 2026-12 | Decodifica QR code e barcode (port C++ di ZXing). |
+
+## Particolari / nicchia
+
+*Tool mirati a sfide insolite (ZIP, .git, QR, SSTV, USB)*
+
+| Repo | ⭐ | Ultimo push | Descrizione |
+|---|---:|:---:|---|
+| [Z3Prover/z3](https://github.com/Z3Prover/z3) ⭐ 🆕 | 13,031 | 2026-12 | Risolutore SMT: risolve vincoli complessi (crypto, rev, misc). |
+| [frohoff/ysoserial](https://github.com/frohoff/ysoserial) ⭐ 🆕 | 9,119 | 2025-12 | Payload per sfruttare la deserializzazione Java. |
+| [aircrack-ng/aircrack-ng](https://github.com/aircrack-ng/aircrack-ng) 🆕 | 7,994 | 2026-10 | Suite per auditing WiFi (handshake WPA/WPA2). |
+| [internetwache/GitTools](https://github.com/internetwache/GitTools) ⭐ 🆕 | 4,193 | 2026-09 | Scova e sfrutta repository .git esposti su un sito. |
+| [corkami/collisions](https://github.com/corkami/collisions) ⭐ 🆕 | 3,422 | 2025-02 | Collisioni di hash (MD5/SHA1) e relativi sfruttamenti. |
+| [arthaud/git-dumper](https://github.com/arthaud/git-dumper) 🆕 | 2,721 | 2026-09 | Scarica un intero repository .git da un sito web. |
+| [kimci86/bkcrack](https://github.com/kimci86/bkcrack) ⭐ 🆕 | 2,253 | 2026-11 | Crack di ZIP cifrati: attacco known-plaintext su ZipCrypto. |
+| [dolevf/graphw00f](https://github.com/dolevf/graphw00f) 🆕 | 923 | 2026-05 | Fingerprint del motore di un server GraphQL. |
+| [Merricx/qrazybox](https://github.com/Merricx/qrazybox) 🆕 | 538 | 2025-08 | Analisi e recupero di QR code danneggiati (web). |
+| [colaclanth/sstv](https://github.com/colaclanth/sstv) 🆕 | 286 | 2019-11 | Decoder SSTV: ricostruisce immagini da segnali audio. |
+| [sherlly/PCRT](https://github.com/sherlly/PCRT) 🆕 | 259 | 2022-08 | PNG Check & Repair Tool: ripara immagini PNG corrotte. |
+| [ptrshark/CTF-Usb_Keyboard_Parser](https://github.com/ptrshark/CTF-Usb_Keyboard_Parser) 🆕 | 41 | 2026-04 | Estrae i tasti premuti da una cattura pcap USB. |
 
 ## Librerie Python
 

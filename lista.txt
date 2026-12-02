@@ -1,4 +1,4 @@
-# Arsenale CTF — 89 repository in 15 categorie (verificato 2026-12-02)
+# Arsenale CTF — 101 repository in 16 categorie (verificato 2026-12-02)
 # Sito: https://i0love0.github.io/arsenale-ctf/  |  Repo: https://github.com/I0love0/arsenale-ctf
 
 # === Solver AI / autonomi ===
@@ -109,6 +109,20 @@ https://github.com/WerWolv/ImHex
 https://github.com/mandiant/flare-floss
 https://github.com/DidierStevens/DidierStevensSuite
 https://github.com/zxing-cpp/zxing-cpp
+
+# === Particolari / nicchia ===
+https://github.com/Z3Prover/z3
+https://github.com/frohoff/ysoserial
+https://github.com/aircrack-ng/aircrack-ng
+https://github.com/internetwache/GitTools
+https://github.com/corkami/collisions
+https://github.com/arthaud/git-dumper
+https://github.com/kimci86/bkcrack
+https://github.com/dolevf/graphw00f
+https://github.com/Merricx/qrazybox
+https://github.com/colaclanth/sstv
+https://github.com/sherlly/PCRT
+https://github.com/ptrshark/CTF-Usb_Keyboard_Parser
 
 # === Librerie Python ===
 https://github.com/mitmproxy/mitmproxy
