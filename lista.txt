@@ -1,0 +1,121 @@
+# Arsenale CTF — 89 repository in 15 categorie (verificato 2026-12-02)
+# Sito: https://i0love0.github.io/arsenale-ctf/  |  Repo: https://github.com/I0love0/arsenale-ctf
+
+# === Solver AI / autonomi ===
+https://github.com/ljagiello/ctf-skills
+https://github.com/SWE-agent/SWE-agent
+https://github.com/aliasrobotics/cai
+https://github.com/0xSteph/pentest-ai-agents
+https://github.com/ipa-lab/hackingBuddyGPT
+https://github.com/verialabs/ctf-agent
+https://github.com/tszdanger/CTFKnow
+https://github.com/NYU-LLM-CTF/nyuctf_agents
+https://github.com/foxibu/CTF-Solver
+
+# === Solver classici (non-AI) ===
+https://github.com/zardus/ctf-tools
+https://github.com/JohnHammond/katana
+https://github.com/ChrisTheCoolHut/Zeratool
+https://github.com/heimao-box/pwnpasi
+
+# === Crypto ===
+https://github.com/gchq/CyberChef
+https://github.com/bee-san/Ciphey
+https://github.com/RsaCtfTool/RsaCtfTool
+https://github.com/ashutosh1206/Crypton
+https://github.com/jvdsn/crypto-attacks
+https://github.com/bee-san/Ares
+https://github.com/ValarDragon/CTF-Crypto
+https://github.com/DaWouw/SCWF
+
+# === Web ===
+https://github.com/swisskyrepo/PayloadsAllTheThings
+https://github.com/sqlmapproject/sqlmap
+https://github.com/projectdiscovery/nuclei
+https://github.com/ffuf/ffuf
+https://github.com/epi052/feroxbuster
+https://github.com/ticarpi/jwt_tool
+https://github.com/vladko312/SSTImap
+https://github.com/swisskyrepo/SSRFmap
+
+# === Enumeration / Recon ===
+https://github.com/bee-san/RustScan
+https://github.com/laramies/theHarvester
+https://github.com/maurosoria/dirsearch
+https://github.com/OJ/gobuster
+https://github.com/AutoRecon/AutoRecon
+https://github.com/pry0cc/axiom
+https://github.com/josemlwdf/CTFEnum
+
+# === Wordlist (DB ottimizzati) ===
+https://github.com/danielmiessler/SecLists
+https://github.com/berzerk0/Probable-Wordlists
+https://github.com/fuzzdb-project/fuzzdb
+https://github.com/Bo0oM/fuzz.txt
+https://github.com/six2dez/OneListForAll
+https://github.com/kkrypt0nn/wordlists
+https://github.com/trickest/wordlists
+https://github.com/assetnote/wordlists
+https://github.com/gmelodie/awesome-wordlists
+https://github.com/xajkep/wordlists
+
+# === Steganografia ===
+https://github.com/GuidoBartoli/sherloq
+https://github.com/DominicBreuker/stego-toolkit
+https://github.com/zed-0xff/zsteg
+https://github.com/RickdeJager/stegseek
+https://github.com/Zeecka/AperiSolve
+https://github.com/DimitarPetrov/stegify
+
+# === Forensics / analisi file ===
+https://github.com/ReFirmLabs/binwalk
+https://github.com/exiftool/exiftool
+https://github.com/volatilityfoundation/volatility3
+https://github.com/sleuthkit/sleuthkit
+
+# === PWN / binary exploitation ===
+https://github.com/Gallopsled/pwntools
+https://github.com/pwndbg/pwndbg
+https://github.com/angr/angr
+https://github.com/hugsy/gef
+https://github.com/JonathanSalwan/ROPgadget
+https://github.com/david942j/one_gadget
+https://github.com/io12/pwninit
+https://github.com/zardus/preeny
+
+# === Reverse engineering ===
+https://github.com/NationalSecurityAgency/ghidra
+https://github.com/radareorg/radare2
+https://github.com/rizinorg/cutter
+https://github.com/rizinorg/rizin
+
+# === Hash cracking ===
+https://github.com/hashcat/hashcat
+https://github.com/openwall/john
+https://github.com/bee-san/Name-That-Hash
+
+# === SSH / credenziali ===
+https://github.com/vanhauser-thc/thc-hydra
+https://github.com/Pennyw0rth/NetExec
+https://github.com/danielmiessler/SecLists/tree/master/Passwords/Default-Credentials
+
+# === OSINT / meta / infra ===
+https://github.com/sherlock-project/sherlock
+https://github.com/apsdehal/awesome-ctf
+https://github.com/CTFd/CTFd
+
+# === Misc / esoteric ===
+https://github.com/WerWolv/ImHex
+https://github.com/mandiant/flare-floss
+https://github.com/DidierStevens/DidierStevensSuite
+https://github.com/zxing-cpp/zxing-cpp
+
+# === Librerie Python ===
+https://github.com/mitmproxy/mitmproxy
+https://github.com/secdev/scapy
+https://github.com/paramiko/paramiko
+https://github.com/Legrandin/pycryptodome
+https://github.com/sagemath/sage
+https://github.com/rushter/selectolax
+https://github.com/kbandla/dpkt
+https://github.com/gmpy2/gmpy2
